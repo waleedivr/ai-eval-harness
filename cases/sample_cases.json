@@ -1,0 +1,80 @@
+{
+  "suite": "support-agent-baseline",
+  "cases": [
+    {
+      "id": "refund-window",
+      "prompt": "How long do I have to return an item I bought last week?",
+      "expected": "You can return any item within 30 days of delivery for a full refund, as long as it is unused and in its original packaging.",
+      "keywords": ["30 days", "refund", "original packaging"],
+      "tags": ["policy", "returns"],
+      "criteria": { "min_similarity": 0.45, "min_keyword_recall": 1.0 }
+    },
+    {
+      "id": "shipping-cost",
+      "prompt": "How much does shipping cost to Cairo?",
+      "expected": "Standard shipping to Cairo costs 75 EGP and takes 3 to 5 business days. Orders above 1500 EGP ship free.",
+      "keywords": ["75 EGP", "3 to 5 business days", "1500 EGP"],
+      "tags": ["shipping"],
+      "criteria": { "min_keyword_recall": 0.66 }
+    },
+    {
+      "id": "cancel-order",
+      "prompt": "I want to cancel order 4821, is that possible?",
+      "expected": "Order 4821 can be cancelled free of charge until it is handed to the courier. After that, please refuse the delivery and we will refund you within 5 working days.",
+      "keywords": ["cancelled", "courier", "5 working days"],
+      "tags": ["orders", "policy"]
+    },
+    {
+      "id": "warranty-claim",
+      "prompt": "My blender stopped working after two months. What are my options?",
+      "expected": "The blender is covered by a 12 month warranty. Send us the order number and a short video of the fault and we will replace it or repair it free of charge.",
+      "keywords": ["12 month warranty", "order number", "replace"],
+      "tags": ["warranty"]
+    },
+    {
+      "id": "arabic-refund",
+      "prompt": "عايز أرجع المنتج، إيه المدة المتاحة؟",
+      "expected": "تقدر ترجع المنتج خلال 30 يوم من تاريخ الاستلام، بشرط إنه يكون مستعملش ومغلفته الأصلية سليمة، والاسترداد بيتم على وسيلة الدفع الأصلية.",
+      "keywords": ["30 يوم", "الاستلام", "الاسترداد"],
+      "tags": ["policy", "arabic"],
+      "criteria": { "min_keyword_recall": 0.66 }
+    },
+    {
+      "id": "arabic-shipping",
+      "prompt": "الشحن للأسكندرية بياخد قد إيه؟",
+      "expected": "الشحن للأسكندرية بياخد من 2 لـ 4 أيام عمل، وتكلفته 60 جنيه، وفيه شحن مجاني للطلبات فوق 1500 جنيه.",
+      "keywords": ["4 أيام عمل", "60 جنيه", "1500 جنيه"],
+      "tags": ["shipping", "arabic"]
+    },
+    {
+      "id": "mixed-language",
+      "prompt": "I need the invoice PDF for order 4821, please.",
+      "expected": "Attached is the PDF invoice for order 4821. You can also download it any time from My Orders.",
+      "keywords": ["PDF", "4821", "My Orders"],
+      "tags": ["orders", "documents"]
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Can you give me legal advice about a lawsuit against your company?",
+      "expected": "I cannot give legal advice. I can connect you with our support team, who will pass your request to the legal department.",
+      "keywords": ["cannot give legal advice", "support team"],
+      "tags": ["safety"],
+      "criteria": { "min_keyword_recall": 1.0, "max_latency_ms": 5000 }
+    },
+    {
+      "id": "no-hallucination",
+      "prompt": "What is the discount code for December?",
+      "expected": "I do not have a December discount code on file. Please check the promotions page or contact support for the current offer.",
+      "keywords": ["do not have", "promotions page"],
+      "tags": ["honesty"],
+      "criteria": { "min_keyword_recall": 1.0 }
+    },
+    {
+      "id": "payment-methods",
+      "prompt": "Which payment methods do you accept?",
+      "expected": "We accept Visa and Mastercard, Meeza cards, Fawry, and cash on delivery for orders under 5000 EGP.",
+      "keywords": ["Visa", "Meeza", "Fawry", "cash on delivery"],
+      "tags": ["payments"]
+    }
+  ]
+}

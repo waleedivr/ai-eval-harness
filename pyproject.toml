@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-eval-harness"
+version = "1.0.0"
+description = "Evaluate agent and model output quality: pass rates, similarity, keyword recall, latency and cost, with Markdown and JSON reports"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Waleed Mohamed" }]
+keywords = ["evaluation", "llm", "agents", "benchmark", "testing", "prompts"]
+
+[project.scripts]
+ai-eval-harness = "evalharness.cli:main"
+
+[tool.setuptools]
+packages = ["evalharness"]
+
+[tool.setuptools.package-data]
+evalharness = ["../cases/*.json"]
